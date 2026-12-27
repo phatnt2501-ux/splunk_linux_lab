@@ -1,0 +1,3 @@
+index=web sourcetype=access_combined status=404
+| stats count AS not_found dc(uri_path) AS unique_paths BY clientip
+| where unique_paths>=30

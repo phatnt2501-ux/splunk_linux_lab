@@ -1,0 +1,11 @@
+<dashboard version="1.1">
+<label>Security Overview</label>
+<row>
+<panel><title>SSH logons over time</title><chart><search><query><![CDATA[index=linux sourcetype=linux_secure ("Failed password" OR "Accepted ")  | rex "(?<action>Failed|Accepted) (?:password|publickey) for (?:invalid user )?(?<user>\S+) from (?<src_ip>\S+)" | where isnotnull(src_ip) | timechart count BY action]]></query><earliest>-24h</earliest><latest>now</latest></search></chart></panel>
+<panel><title>Top SSH source IPs</title><table><search><query><![CDATA[index=linux sourcetype=linux_secure ("Failed password" OR "Accepted ")  | rex "(?<action>Failed|Accepted) (?:password|publickey) for (?:invalid user )?(?<user>\S+) from (?<src_ip>\S+)" | where isnotnull(src_ip) AND action="Failed" | top limit=10 src_ip]]></query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+</row>
+<row>
+<panel><title>HTTP status over time</title><chart><search><query><![CDATA[index=web | timechart count BY status]]></query><earliest>-24h</earliest><latest>now</latest></search></chart></panel>
+<panel><title>Top 404 clients</title><table><search><query><![CDATA[index=web status=404 | top limit=10 clientip]]></query><earliest>-24h</earliest><latest>now</latest></search></table></panel>
+</row>
+</dashboard>

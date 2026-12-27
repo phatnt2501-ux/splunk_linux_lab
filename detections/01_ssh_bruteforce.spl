@@ -1,0 +1,5 @@
+index=linux sourcetype=linux_secure ("Failed password" OR "Accepted ") 
+| rex "(?<action>Failed|Accepted) (?:password|publickey) for (?:invalid user )?(?<user>\S+) from (?<src_ip>\S+)"
+| where isnotnull(src_ip) AND action="Failed"
+| stats count AS failures values(user) AS users BY src_ip
+| where failures>=10

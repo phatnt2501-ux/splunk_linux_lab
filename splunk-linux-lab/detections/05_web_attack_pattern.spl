@@ -1,0 +1,4 @@
+index=web sourcetype=access_combined
+| eval decoded=urldecode(uri)
+| where match(decoded,"(?i)union[\s+]+select|'[\s+]*or[\s+]|sleep\(|\.\./|/etc/passwd|<script")
+| table _time clientip method decoded status useragent
